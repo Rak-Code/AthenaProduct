@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "Paribito Email Testing",
+    "description": "API collection for testing customer and admin email notifications",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Customer Order Confirmation Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userEmail\": \"rakeshgupta136a@gmail.com\",\n  \"orderDetails\": {\n    \"id\": \"test-order-123\",\n    \"userName\": \"Rakesh Gupta\",\n    \"userEmail\": \"rakeshgupta136a@gmail.com\",\n    \"items\": [\n      {\n        \"product\": {\n          \"name\": \"Premium Sports Jersey\",\n          \"price\": 2500,\n          \"discountPrice\": 2000\n        },\n        \"quantity\": 2\n      },\n      {\n        \"product\": {\n          \"name\": \"Running Shoes\",\n          \"price\": 5000,\n          \"discountPrice\": 4500\n        },\n        \"quantity\": 1\n      }\n    ],\n    \"total\": 8500,\n    \"address\": \"123 Test Street, Test City, Test State, 123456, India\",\n    \"status\": \"confirmed\",\n    \"paymentMethod\": \"razorpay\",\n    \"createdAt\": 1736999400000\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/order-mail",
+          "host": ["{{base_url}}"],
+          "path": ["api", "order-mail"]
+        }
+      }
+    },
+    {
+      "name": "Admin Order Notification Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderDetails\": {\n    \"id\": \"test-order-456\",\n    \"userName\": \"Rakesh Gupta\",\n    \"userEmail\": \"customer@example.com\",\n    \"items\": [\n      {\n        \"product\": {\n          \"name\": \"Cricket Bat\",\n          \"price\": 3000,\n          \"discountPrice\": 2700\n        },\n        \"quantity\": 1\n      },\n      {\n        \"product\": {\n          \"name\": \"Cricket Ball Set\",\n          \"price\": 1500,\n          \"discountPrice\": 1200\n        },\n        \"quantity\": 3\n      }\n    ],\n    \"total\": 6300,\n    \"address\": \"456 Cricket Ground, Sports City, Maharashtra, 654321, India\",\n    \"status\": \"pending\",\n    \"paymentMethod\": \"cod\",\n    \"createdAt\": 1736999400000\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/admin-order-notification",
+          "host": ["{{base_url}}"],
+          "path": ["api", "admin-order-notification"]
+        }
+      }
+    },
+    {
+      "name": "Payment Confirmation Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userEmail\": \"rakeshgupta136a@gmail.com\",\n  \"paymentDetails\": {\n    \"razorpay_payment_id\": \"pay_test123456789\",\n    \"razorpay_order_id\": \"order_test987654321\",\n    \"id\": \"pay_test123456789\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/razorpay-mail",
+          "host": ["{{base_url}}"],
+          "path": ["api", "razorpay-mail"]
+        }
+      }
+    },
+    {
+      "name": "Test Full Razorpay Flow",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"razorpay_order_id\": \"order_test987654321\",\n  \"razorpay_payment_id\": \"pay_test123456789\",\n  \"razorpay_signature\": \"test_signature_here\",\n  \"orderData\": {\n    \"userName\": \"Rakesh Gupta\",\n    \"userEmail\": \"rakeshgupta136a@gmail.com\",\n    \"items\": [\n      {\n        \"product\": {\n          \"name\": \"Football\",\n          \"price\": 1500,\n          \"discountPrice\": 1200\n        },\n        \"quantity\": 2\n      }\n    ],\n    \"total\": 2400,\n    \"address\": \"789 Football Field, Sports Complex, Gujarat, 987654, India\",\n    \"status\": \"paid\",\n    \"paymentMethod\": \"razorpay\",\n    \"createdAt\": 1736999400000\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/razorpay-verify",
+          "host": ["{{base_url}}"],
+          "path": ["api", "razorpay-verify"]
+        },
+        "description": "⚠️ Note: This will fail signature verification with test data, but you can see the email flow logs"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "description": "Base URL for your local development server"
+    }
+  ]
+}
